@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>كل عام وأنتِ بخير ❤️</title>
+
+<!-- استيراد Tailwind CSS للتصميم المتجاوب -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- استيراد خطوط عربية أنيقة من Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
+<style>
+    /* إعدادات الخطوط والألوان الأساسية */
+    :root {
+        --primary-glow: #ff2a6d;
+        --secondary-glow: #ff758c;
+        --gold-accent: #ffd1dc;
+    }
+
+    * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+        user-select: none;
+    }
+
+    body {
+        font-family: 'Tajawal', sans-serif;
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        overflow-x: hidden;
+        background: radial-gradient(circle at 50% 35%, #3b0d26 0%, #1d0718 45%, #0c030a 100%);
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+    }
+
+    .font-amiri {
+        font-family: 'Amiri', serif;
+    }
+
+    /* خلفية الكانفاس للجزيئات والقلوب المتطايرة */
+    #bg-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+        pointer-events: none;
+    }
+
+    /* حاوية المحتوى الرئيسي */
+    .main-container {
+        position: relative;
+        z-index: 10;
+        width: 100%;
+        max-width: 600px;
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    /* حركة نبض القلب المتوهج */
+    @keyframes heartbeat {
+        0% {
+            transform: scale(1);
+            filter: drop-shadow(0 0 25px rgba(255, 42, 109, 0.7));
+        }
+        14% {
+            transform: scale(1.14);
+            filter: drop-shadow(0 0 45px rgba(255, 42, 109, 0.95));
+        }
+        28% {
+            transform: scale(1.03);
+            filter: drop-shadow(0 0 30px rgba(255, 42, 109, 0.75));
+        }
+        42% {
+            transform: scale(1.12);
+            filter: drop-shadow(0 0 42px rgba(255, 42, 109, 0.9));
+        }
+        70% {
+            transform: scale(1);
+            filter: drop-shadow(0 0 25px rgba(255, 42, 109, 0.7));
+        }
+        100% {
+            transform: scale(1);
+            filter: drop-shadow(0 0 25px rgba(255, 42, 109, 0.7));
+        }
+    }
+
+    /* حركة الطفو الناعمة */
+    @keyframes floatSlow {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+    }
+
+    .heart-wrapper {
+        position: relative;
+        width: 190px;
+        height: 190px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        animation: floatSlow 4s ease-in-out infinite;
+        transition: transform 0.2s ease;
+    }
+
+    .heart-wrapper:active {
+        transform: scale(0.92);
+    }
+
+    .beating-heart {
+        width: 155px;
+        height: 155px;
+        animation: heartbeat 1.6s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
+        transform-origin: center;
+    }
+
+    /* هالة ضوئية خلف القلب */
+    .ambient-halo {
+        position: absolute;
+        width: 240px;
+        height: 240px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255, 42, 109, 0.32) 0%, rgba(255, 117, 140, 0.08) 50%, transparent 75%);
+        z-index: -1;
+        pointer-events: none;
+        animation: pulseHalo 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulseHalo {
+        0% { transform: scale(0.9); opacity: 0.7; }
+        100% { transform: scale(1.18); opacity: 1; }
+    }
+
+    /* تأثير تدرج النص الذهبي الوردي */
+    .romantic-title {
+        background: linear-gradient(135deg, #ffffff 10%, #ffd6e0 45%, #ff8fa3 85%, #ffffff 100%);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: shineText 5s linear infinite;
+        text-shadow: 0 4px 24px rgba(255, 77, 121, 0.35);
+    }
+
+    @keyframes shineText {
+        to { background-position: 200% center; }
+    }
+
+    /* بطاقة الرسالة الزجاجية */
+    .glass-card {
+        background: rgba(38, 12, 28, 0.65);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 182, 193, 0.25);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(255, 117, 140, 0.1);
+    }
+
+    /* زر متوهج تفاعلي */
+    .glow-btn {
+        background: linear-gradient(135deg, #ff2a6d 0%, #d91b5c 100%);
+        box-shadow: 0 8px 25px rgba(255, 42, 109, 0.45);
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .glow-btn::after {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -60%;
+        width: 40%;
+        height: 200%;
+        background: rgba(255, 255, 255, 0.28);
+        transform: rotate(25deg);
+        transition: all 0.6s ease;
+    }
+
+    .glow-btn:hover::after {
+        left: 130%;
+    }
+
+    .glow-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 30px rgba(255, 42, 109, 0.65);
+    }
+
+    .glow-btn:active {
+        transform: translateY(1px) scale(0.97);
+    }
+
+    /* إخفاء وإظهار النافذة المنبثقة بسلاسة */
+    .modal-backdrop {
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.4s ease;
+    }
+
+    .modal-backdrop.active {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .modal-content {
+        transform: scale(0.88) translateY(20px);
+        transition: transform 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .modal-backdrop.active .modal-content {
+        transform: scale(1) translateY(0);
+    }
+</style>
+</head>
+<body>
+
+<!-- خلفية الكانفاس التفاعلية للنجوم والقلوب المتطايرة -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- زر التحكم بالموسيقى الهادئة في الأعلى -->
+<div class="fixed top-4 left-4 z-30">
+    <button id="audio-toggle" aria-label="تشغيل أو إيقاف الموسيقى" 
+        class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-pink-300/20 text-pink-100 text-xs sm:text-sm transition-all shadow-lg">
+        <span id="audio-icon">🔇</span>
+        <span id="audio-label">لحن هادئ</span>
+    </button>
+</div>
+
+<!-- المحتوى الرئيسي في منتصف الشاشة -->
+<main class="main-container">
+    
+    <!-- تلميح تفاعلي بسيط -->
+    <div class="mb-3 px-4 py-1 rounded-full bg-pink-500/15 border border-pink-400/25 text-pink-200 text-xs sm:text-sm tracking-wide animate-pulse">
+        ✨ المسِ القلب أو الشاشة لتتناثر القلوب ✨
+    </div>
+
+    <!-- القلب النابض ثلاثي الأبعاد بتدرج لوني ووهج -->
+    <div id="heart-trigger" class="heart-wrapper my-2" role="button" tabindex="0" aria-label="اضغط على القلب">
+        <div class="ambient-halo"></div>
+        <svg class="beating-heart" viewBox="0 0 200 185" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <!-- تدرج لوني غني للقلب -->
+                <radialGradient id="heartGrad" cx="35%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#ff8fa3" />
+                    <stop offset="35%" stop-color="#ff2a6d" />
+                    <stop offset="80%" stop-color="#b50d43" />
+                    <stop offset="100%" stop-color="#6e0526" />
+                </radialGradient>
+                <!-- لمعة زجاجية علوية لإعطاء عمق -->
+                <linearGradient id="glossGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="rgba(255,255,255,0.65)" />
+                    <stop offset="50%" stop-color="rgba(255,255,255,0.1)" />
+                    <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+                </linearGradient>
+            </defs>
+            <!-- شكل القلب الأساسي -->
+            <path d="M100 175C100 175 18 122 18 61C18 32 41 10 68 10C84 10 95 18 100 28C105 18 116 10 132 10C159 10 182 32 182 61C182 122 100 175 100 175Z" 
+                  fill="url(#heartGrad)" />
+            <!-- انعكاس الضوء على الجانب الأيسر للقلب -->
+            <path d="M68 20C48 20 30 36 30 58C30 70 35 82 43 93C38 78 40 55 56 41C68 30 82 28 91 31C85 24 77 20 68 20Z" 
+                  fill="url(#glossGrad)" />
+        </svg>
+    </div>
+
+    <!-- العنوان الرئيسي الكبير -->
+    <h1 class="romantic-title font-amiri text-4xl sm:text-6xl font-bold mt-2 mb-4 leading-tight">
+        كل عام وأنتِ بخير
+    </h1>
+
+    <!-- النص الرومانسي الفرعي -->
+    <p class="text-pink-100/90 text-base sm:text-xl leading-relaxed max-w-md mb-8 font-normal px-2">
+        كل عام وأنتِ أجمل أشيائي، ونبض قلبي، وفرحة أيامي.. دمتِ لي عمراً لا ينتهي ❤️
+    </p>
+
+    <!-- أزرار التفاعل -->
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full max-w-xs sm:max-w-md">
+        <button id="open-letter-btn" 
+            class="glow-btn w-full sm:w-auto px-7 py-3.5 rounded-full text-white font-bold text-base sm:text-lg flex items-center justify-center gap-2 cursor-pointer">
+            <span>افتحي رسالتي لكِ</span>
+            <span class="text-xl">💌</span>
+        </button>
+
+        <button id="shower-btn" 
+            class="w-full sm:w-auto px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 border border-pink-300/30 text-pink-100 font-medium text-base transition-all flex items-center justify-center gap-2 cursor-pointer backdrop-blur-sm">
+            <span>انثري الحب</span>
+            <span>✨</span>
+        </button>
+    </div>
+</main>
+
+<!-- نافذة الرسالة السرية المنبثقة (Modal) -->
+<div id="letter-modal" class="modal-backdrop fixed inset-0 z-40 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="modal-content glass-card w-full max-w-md rounded-3xl p-6 sm:p-8 relative text-center">
+        
+        <!-- زر الإغلاق -->
+        <button id="close-modal-btn" aria-label="إغلاق الرسالة"
+            class="absolute top-4 left-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-pink-200 transition-colors">
+            ✕
+        </button>
+
+        <!-- أيقونة الرسالة في الأعلى -->
+        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-tr from-pink-600 to-rose-400 flex items-center justify-center text-3xl shadow-lg shadow-pink-600/40">
+            💖
+        </div>
+
+        <h2 class="font-amiri text-2xl sm:text-3xl font-bold text-pink-200 mb-4">
+            إلى من سكنت قلبي...
+        </h2>
+
+        <div class="space-y-3 text-pink-50/95 text-base sm:text-lg leading-relaxed font-normal mb-6 border-y border-pink-300/15 py-4">
+            <p>
+                في هذا اليوم الجميل، أردت أن أخبركِ أن وجودكِ في حياتي هو أعظم نعمة وهدية أهداني إياها القدر.
+            </p>
+            <p>
+                أتمنى لكِ عاماً مليئاً بالسعادة، والضحكات التي لا تفارق وجهكِ، وأن نبقى معاً في كل أعوامنا القادمة.
+            </p>
+            <p class="font-bold text-pink-300 pt-1">
+                أحبكِ جداً.. وكل عام وأنتِ حبيبتي ❤️
+            </p>
+        </div>
+
+        <!-- زر إرسال قلب واحتفال -->
+        <button id="send-love-btn" 
+            class="glow-btn w-full py-3.5 rounded-2xl text-white font-bold text-base sm:text-lg flex items-center justify-center gap-2 cursor-pointer">
+            <span>أرسلي لي قلباً</span>
+            <span class="text-xl">🥰</span>
+        </button>
+
+        <!-- رسالة تأكيد لطيفة تظهر عند الضغط -->
+        <p id="love-feedback" class="text-pink-300 text-sm mt-3 opacity-0 transition-opacity duration-300 font-medium">
+            وصل قلبكِ ونبضه! دمتِ لي سعادة دائمة 💕
+        </p>
+    </div>
+</div>
+
+<script>
+    /**
+     * نظام الرسوميات والجزيئات التفاعلية على الكانفاس
+     * يدير النجوم المتلألئة في الخلفية والقلوب المتطايرة عند اللمس أو النقر
+     */
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+
+    let width, height;
+    let ambientParticles = [];
+    let burstHearts = [];
+
+    // ضبط أبعاد الكانفاس لتناسب الشاشة بدقة عالية
+    function resizeCanvas() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    // ألوان القلوب والشرارات المتناغمة
+    const heartColors = ['#ff2a6d', '#ff5e8e', '#ff8fa3', '#ffb3c6', '#ffd1dc', '#ff477e'];
+
+    // فئة النجوم/الجزيئات العائمة في الخلفية
+    class AmbientParticle {
+        constructor() {
+            this.reset(true);
+        }
+
+        reset(initial = false) {
+            this.x = Math.random() * width;
+            this.y = initial ? Math.random() * height : height + 20;
+            this.size = Math.random() * 3 + 1;
+            this.speedY = -(Math.random() * 0.6 + 0.2);
+            this.speedX = (Math.random() - 0.5) * 0.3;
+            this.alpha = Math.random() * 0.6 + 0.2;
+            this.isHeart = Math.random() > 0.78; // 22% منها قلوب صغيرة شفافة
+            this.color = heartColors[Math.floor(Math.random() * heartColors.length)];
+            this.wobble = Math.random() * Math.PI * 2;
+        }
+
+        update() {
+            this.wobble += 0.02;
+            this.y += this.speedY;
+            this.x += this.speedX + Math.sin(this.wobble) * 0.25;
+
+            if (this.y < -20) {
+                this.reset(false);
+            }
+        }
+
+        draw() {
+            ctx.save();
+            ctx.globalAlpha = this.alpha;
+            if (this.isHeart) {
+                drawHeartShape(ctx, this.x, this.y, this.size * 2.5, this.color);
+            } else {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.restore();
+        }
+    }
+
+    // فئة القلوب المتفجرة عند النقر أو الاحتفال
+    class BurstHeart {
+        constructor(x, y, isShower = false) {
+            this.x = x;
+            this.y = y;
+            const angle = Math.random() * Math.PI * 2;
+            const speed = isShower ? (Math.random() * 3 + 1) : (Math.random() * 6 + 2);
+            
+            this.vx = isShower ? (Math.random() - 0.5) * 2.5 : Math.cos(angle) * speed;
+            this.vy = isShower ? (Math.random() * 3 + 2) : (Math.sin(angle) * speed - 2.5);
+            this.gravity = isShower ? 0.03 : 0.12;
+            this.size = Math.random() * 14 + 8;
+            this.color = heartColors[Math.floor(Math.random() * heartColors.length)];
+            this.alpha = 1;
+            this.decay = isShower ? (Math.random() * 0.008 + 0.005) : (Math.random() * 0.018 + 0.012);
+            this.rotation = (Math.random() - 0.5) * 0.6;
+            this.rotationSpeed = (Math.random() - 0.5) * 0.04;
+        }
+
+        update() {
+            this.vx *= 0.98;
+            this.vy += this.gravity;
+            this.x += this.vx;
+            this.y += this.vy;
+            this.rotation += this.rotationSpeed;
+            this.alpha -= this.decay;
+        }
+
+        draw() {
+            if (this.alpha <= 0) return;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, this.alpha);
+            ctx.translate(this.x, this.y);
+            ctx.rotate(this.rotation);
+            drawHeartShape(ctx, 0, 0, this.size, this.color);
+            ctx.restore();
+        }
+    }
+
+    // دالة مساعدة لرسم شكل قلب متناسق على الكانفاس
+    function drawHeartShape(context, x, y, size, color) {
+        context.fillStyle = color;
+        context.beginPath();
+        const topCurveHeight = size * 0.3;
+        context.moveTo(x, y + topCurveHeight);
+        // المنحنى الأيسر العلوي
+        context.bezierCurveTo(
+            x, y, 
+            x - size / 2, y, 
+            x - size / 2, y + topCurveHeight
+        );
+        // المنحنى الأيسر السفلي
+        context.bezierCurveTo(
+            x - size / 2, y + (size + topCurveHeight) / 2, 
+            x, y + (size + topCurveHeight) / 1.35, 
+            x, y + size
+        );
+        // المنحنى الأيمن السفلي
+        context.bezierCurveTo(
+            x, y + (size + topCurveHeight) / 1.35, 
+            x + size / 2, y + (size + topCurveHeight) / 2, 
+            x + size / 2, y + topCurveHeight
+        );
+        // المنحنى الأيمن العلوي
+        context.bezierCurveTo(
+            x + size / 2, y, 
+            x, y, 
+            x, y + topCurveHeight
+        );
+        context.closePath();
+        context.fill();
+    }
+
+    // تهيئة جزيئات الخلفية بناءً على حجم الشاشة
+    const particleCount = window.innerWidth < 600 ? 45 : 75;
+    for (let i = 0; i < particleCount; i++) {
+        ambientParticles.push(new AmbientParticle());
+    }
+
+    // إطلاق مجموعة قلوب من نقطة معينة
+    function spawnHeartBurst(x, y, count = 18) {
+        for (let i = 0; i < count; i++) {
+            burstHearts.push(new BurstHeart(x, y, false));
+        }
+    }
+
+    // إطلاق مطر من القلوب من أعلى الشاشة
+    function triggerHeartShower() {
+        for (let i = 0; i < 65; i++) {
+            setTimeout(() => {
+                const randomX = Math.random() * width;
+                burstHearts.push(new BurstHeart(randomX, -20, true));
+            }, i * 25);
+        }
+    }
+
+    // حلقة التحريك المستمرة
+    function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        // تحديث ورسم جزيئات الخلفية
+        for (let p of ambientParticles) {
+            p.update();
+            p.draw();
+        }
+
+        // تحديث ورسم القلوب المتطايرة
+        for (let i = burstHearts.length - 1; i >= 0; i--) {
+            const bh = burstHearts[i];
+            bh.update();
+            bh.draw();
+            if (bh.alpha <= 0 || bh.y > height + 50) {
+                burstHearts.splice(i, 1);
+            }
+        }
+
+        requestAnimationFrame(animate);
+    }
+    animate();
+
+    /**
+     * التفاعل مع المستخدم (النقر، اللمس، الأزرار، النافذة المنبثقة)
+     */
+    const heartTrigger = document.getElementById('heart-trigger');
+    const openLetterBtn = document.getElementById('open-letter-btn');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+    const letterModal = document.getElementById('letter-modal');
+    const sendLoveBtn = document.getElementById('send-love-btn');
+    const loveFeedback = document.getElementById('love-feedback');
+    const showerBtn = document.getElementById('shower-btn');
+
+    // عند النقر في أي مكان على الشاشة تتطاير قلوب لطيفة
+    document.addEventListener('pointerdown', (e) => {
+        // تجنب تكرار الحدث إذا كان الضغط داخل النافذة المنبثقة
+        if (letterModal.classList.contains('active') && e.target.closest('.modal-content')) {
+            return;
+        }
+        spawnHeartBurst(e.clientX, e.clientY, 12);
+        playSoftChime();
+    });
+
+    // عند النقر على القلب الكبير تحديداً إطلاق دفعة أكبر
+    heartTrigger.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        const rect = heartTrigger.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+        spawnHeartBurst(centerX, centerY, 32);
+        playSoftChime(true);
+    });
+
+    // فتح الرسالة الرومانسية
+    openLetterBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        letterModal.classList.add('active');
+        triggerHeartShower();
+        playSoftChime(true);
+    });
+
+    // إغلاق الرسالة
+    closeModalBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        letterModal.classList.remove('active');
+    });
+
+    // إغلاق الرسالة عند الضغط خارج البطاقة
+    letterModal.addEventListener('click', (e) => {
+        if (e.target === letterModal) {
+            letterModal.classList.remove('active');
+        }
+    });
+
+    // زر "أرسلي لي قلباً" داخل الرسالة
+    sendLoveBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        triggerHeartShower();
+        loveFeedback.classList.remove('opacity-0');
+        playSoftChime(true);
+        
+        // اهتزاز خفيف للجوال إن كان مدعوماً
+        if (navigator.vibrate) {
+            navigator.vibrate([60, 40, 90]);
+        }
+    });
+
+    // زر انثري الحب في الصفحة الرئيسية
+    showerBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        triggerHeartShower();
+        playSoftChime(true);
+    });
+
+    /**
+     * مولد صوتي ناعم (Web Audio API)
+     * يصدر نغمات موسيقية حالمة بدون الحاجة لملفات صوت خارجية قد تفشل في التحميل
+     */
+    let audioCtx = null;
+    let isMusicPlaying = false;
+    let melodyInterval = null;
+
+    const audioToggleBtn = document.getElementById('audio-toggle');
+    const audioIcon = document.getElementById('audio-icon');
+    const audioLabel = document.getElementById('audio-label');
+
+    function initAudio() {
+        if (!audioCtx) {
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new AudioContext();
+        }
+        if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+        }
+    }
+
+    // نغمة لمسة خفيفة عند التفاعل
+    function playSoftChime(high = false) {
+        try {
+            initAudio();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            
+            // ترددات نغمات هادئة (سلم خماسي مريح)
+            const notes = high ? [523.25, 659.25, 783.99, 1046.50] : [392.00, 440.00, 523.25];
+            const freq = notes[Math.floor(Math.random() * notes.length)];
+            
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            
+            gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.8);
+            
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.85);
+        } catch (err) {
+            // تجاهل أخطاء الصوت في حال حظر المتصفح
+        }
+    }
+
+    // تشغيل لحن صندوق موسيقى رومانسي هادئ
+    function toggleBackgroundMusic() {
+        initAudio();
+        if (isMusicPlaying) {
+            clearInterval(melodyInterval);
+            isMusicPlaying = false;
+            audioIcon.textContent = '🔇';
+            audioLabel.textContent = 'لحن هادئ';
+            audioToggleBtn.classList.remove('bg-pink-500/30', 'border-pink-400');
+        } else {
+            isMusicPlaying = true;
+            audioIcon.textContent = '🎵';
+            audioLabel.textContent = 'يعمل الآن';
+            audioToggleBtn.classList.add('bg-pink-500/30', 'border-pink-400');
+
+            // نوتات لحن رومانسي هادئ
+            const melody = [
+                329.63, 392.00, 493.88, 523.25, 493.88, 392.00,
+                349.23, 440.00, 523.25, 587.33, 523.25, 440.00
+            ];
+            let step = 0;
+
+            const playNote = () => {
+                if (!isMusicPlaying) return;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(melody[step % melody.length], audioCtx.currentTime);
+                
+                gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 0.1);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.4);
+                
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                
+                osc.start();
+                osc.stop(audioCtx.currentTime + 1.45);
+                step++;
+            };
+
+            playNote();
+            melodyInterval = setInterval(playNote, 750);
+        }
+    }
+
+    audioToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleBackgroundMusic();
+    });
+
+    // احتفال ترحيبي خفيف بعد ثانية من فتح الصفحة
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            spawnHeartBurst(width / 2, height / 2.5, 22);
+        }, 600);
+    });
+</script>
+</body>
+</html>
+
